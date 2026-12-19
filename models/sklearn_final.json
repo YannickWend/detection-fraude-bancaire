@@ -1,0 +1,43 @@
+{
+  "threshold": 0.9969768086694728,
+  "features": [
+    "hour",
+    "dow",
+    "night",
+    "amount",
+    "log_amount",
+    "refund",
+    "err_bad_pin",
+    "err_insufficient",
+    "err_glitch",
+    "err_card_number",
+    "err_cvv",
+    "err_expiration",
+    "err_zip",
+    "err_any",
+    "secs_prev",
+    "amt_ratio",
+    "rank_day",
+    "new_merchant",
+    "new_loc",
+    "online",
+    "foreign",
+    "share_loc",
+    "share_abroad",
+    "n_1h",
+    "n_24h",
+    "mcc_idx"
+  ],
+  "train_from": "2017-08",
+  "train_to": "2019-07",
+  "thr_month": "2019-08",
+  "test": "2019-10",
+  "fraud_weight": 823.9715215622457,
+  "params": {
+    "max_depth": 6,
+    "learning_rate": 0.1,
+    "n_iter": 100,
+    "min_leaf": 20,
+    "max_bins": 255
+  }
+}

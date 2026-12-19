@@ -1,0 +1,16 @@
+data/
+archive.zip
+models/*.joblib
+models/spark/
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+frontend/dist/
+backend/store/
+spark-warehouse/
+metastore_db/
+derby.log
+.pytest_cache/
+results/log_app.txt
+.DS_Store

@@ -1,0 +1,31 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/05 19:51:39 WARN Utils: Your hostname, MSI, resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+26/12/05 19:51:39 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/05 19:51:39 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/05 19:51:39 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+lignes en cache : 7087091
+2018-02 PR-AUC 0.013 F1 0.000 train 89.9s
+2018-03 PR-AUC 0.056 F1 0.128 train 87.0s
+2018-04 PR-AUC 0.212 F1 0.255 train 78.2s
+2018-05 PR-AUC 0.265 F1 0.303 train 86.0s
+2018-06 PR-AUC 0.438 F1 0.478 train 87.7s
+2018-07 PR-AUC 0.422 F1 0.471 train 87.6s
+2018-08 PR-AUC 0.468 F1 0.533 train 79.8s
+2018-09 PR-AUC 0.695 F1 0.539 train 82.4s
+2018-10 PR-AUC 0.555 F1 0.558 train 86.7s
+2018-11 PR-AUC 0.538 F1 0.528 train 105.8s
+2018-12 PR-AUC 0.639 F1 0.656 train 101.1s
+2019-01 PR-AUC 0.803 F1 0.806 train 85.6s
+2019-02 PR-AUC 0.670 F1 0.514 train 75.0s
+2019-03 PR-AUC 0.783 F1 0.722 train 74.4s
+2019-04 PR-AUC 0.706 F1 0.684 train 81.5s
+2019-05 PR-AUC 0.789 F1 0.699 train 74.4s
+2019-06 PR-AUC 0.673 F1 0.632 train 78.6s
+2019-07 PR-AUC 0.739 F1 0.659 train 82.8s
+2019-08 PR-AUC 0.827 F1 0.731 train 77.9s
+2019-09 PR-AUC 0.691 F1 0.607 train 90.6s
+2019-10 PR-AUC 0.885 F1 0.672 train 82.0s

@@ -1,0 +1,72 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<title>Détection de fraude bancaire : scikit-learn contre Spark MLlib</title>
+<style>
+@page { size: A4; margin: 11mm 12mm 10mm 12mm; }
+body { font-family: 'Segoe UI', 'DejaVu Sans', sans-serif; font-size: 8.6pt; line-height: 1.32; color: #161616; margin: 0; }
+header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0f62fe; padding-bottom: 3px; margin-bottom: 5px; }
+h1 { font-size: 14pt; font-weight: 600; margin: 0; }
+.who { font-size: 7.6pt; color: #525252; text-align: right; }
+h2 { font-size: 9.6pt; color: #0f62fe; margin: 6px 0 2px; }
+p { margin: 2px 0 3px; text-align: justify; }
+table { border-collapse: collapse; width: 100%; font-size: 7.8pt; margin: 3px 0; }
+th, td { border-bottom: 1px solid #e0e0e0; padding: 2px 4px; text-align: right; }
+th { background: #f4f4f4; font-weight: 600; }
+td:first-child, td:nth-child(2), th:first-child, th:nth-child(2) { text-align: left; }
+.figs { display: flex; gap: 6px; align-items: flex-start; }
+.figs figure { margin: 0; } .figs img { width: 100%; }
+figcaption { font-size: 7pt; color: #525252; }
+ul { margin: 2px 0 3px 14px; padding: 0; } li { margin: 1px 0; }
+footer { margin-top: 5px; border-top: 1px solid #e0e0e0; padding-top: 2px; font-size: 6.8pt; color: #525252; display: flex; justify-content: space-between; }
+b.k { color: #0f62fe; }
+</style></head><body>
+<header><h1>Détection de fraude bancaire : scikit-learn contre Spark MLlib</h1>
+<div class="who">Créé par Mohamed Chihaoui<br>Big Data 3TEL – ENIT</div></header>
+
+<h2>1. Données et protocole</h2>
+<p><b>IBM Credit Card Transactions</b> (Kaggle) : 24 386 900 transactions synthétiques, 2 000 clients,
+de 1991 à 02/2020, 0,122 % de fraudes. Échantillon : 30 % des clients tirés avec la graine 42
+(par client, jamais par ligne), soit 7 087 091 transactions et 9 028 fraudes. Dernière fraude le 2019-10-27 :
+l'évaluation s'arrête en octobre 2019. 26 variables par carte, calculées <b>uniquement sur le passé</b> (montant / moyenne passée,
+nouveau lieu, étranger, part des achats passés à l'étranger, nombre de transactions sur 1 h et 24 h, erreurs, MCC…).
+Elles sont calculées avec pandas et avec les fonctions de fenêtre Spark : <b>identiques sur les 7 087 091 lignes</b>
+(pandas 26,4 s, Spark 34,2 s).</p>
+<p><b>Même protocole pour les deux bibliothèques</b> : HistGradientBoostingClassifier (scikit-learn 1.6.1) contre GBTClassifier
+(PySpark 4.0.1) ; profondeur 6, taux 0,1, 100 arbres, 20 exemples minimum par feuille ; poids des fraudes = normales / fraudes.
+<b>Réentraînement mensuel</b> (principal) : pour chaque mois M de 02/2018 à 10/2019 (21 mois), entraînement sur M−26…M−3,
+seuil = F1 maximal sur M−2, test sur M. <b>Référence</b> : découpage temporel 70/15/15 (validation = arrêt anticipé + seuil).</p>
+
+<h2>2. Résultats (période de test)</h2>
+<table><tr><th>Bibliothèque</th><th>Protocole</th><th>PR-AUC</th><th>ROC-AUC</th><th>Précision</th><th>Rappel</th><th>F1</th><th>Alertes</th><th>Entraînement</th></tr>
+<tr><td>scikit-learn</td><td>Mensuel, moy. 21 mois</td><td>0,615</td><td>0,985</td><td>56,7 %</td><td>56,7 %</td><td>0,543</td><td>2 226</td><td>1,0 min</td></tr><tr><td>Spark MLlib</td><td>Mensuel, moy. 21 mois</td><td>0,565</td><td>0,971</td><td>61,6 %</td><td>50,6 %</td><td>0,532</td><td>1 087</td><td>29,6 min</td></tr><tr><td>scikit-learn</td><td>70/15/15 figé (35 arbres)</td><td>0,235</td><td>0,985</td><td>39,3 %</td><td>8,8 %</td><td>0,144</td><td>313</td><td>7,5 s</td></tr><tr><td>Spark MLlib</td><td>70/15/15 figé (21 arbres)</td><td>0,169</td><td>0,971</td><td>33,7 %</td><td>12,7 %</td><td>0,184</td><td>526</td><td>55,4 s</td></tr></table>
+<div class="figs">
+<figure style="flex:1.6"><img src="fig_pr_auc.png" alt="PR-AUC par mois"><figcaption>PR-AUC par mois (réentraînement mensuel).</figcaption></figure>
+<figure style="flex:1"><img src="fig_scal.png" alt="Accélération selon le nombre de cœurs"><figcaption>Accélération de l'entraînement (fenêtre d'octobre 2019, 1 013 890 lignes, 100 arbres).</figcaption></figure>
+</div>
+
+<h2>3. Analyse</h2>
+<ul>
+<li><b>Qualité proche, léger avantage scikit-learn</b> : PR-AUC moyenne 0,615 contre 0,565 ;
+scikit-learn gagne 15 mois sur 21, écart moyen 0,066, corrélation des courbes
+0,94. Les réglages sont alignés mais les algorithmes diffèrent (histogrammes et pas de Newton côté
+scikit-learn, gradient du premier ordre côté Spark). Toutes prédictions confondues, Spark est plus précis
+(61,3 % contre 33,1 %) : en 02/2018, le seuil de scikit-learn, choisi en 12/2017,
+déclenche 969 alertes pour 62 fraudes.</li>
+<li><b>Temps</b> : 2,9 s par mois avec scikit-learn contre 1,4 min avec Spark, soit
+<b class="k">29× plus rapide</b> sur une machine (i9, 16 cœurs / 24 threads ; environ 1 M de lignes par fenêtre).</li>
+<li><b>Passage à l'échelle</b> : scikit-learn atteint ×4,1 (16 cœurs) ; Spark plafonne à
+×2,4 dès 4 cœurs puis ralentit (1,4 min à 24 cœurs contre
+1,1 min) : à ce volume, la coordination des tâches à chaque niveau d'arbre domine le calcul. Spark se justifie
+quand les données ne tiennent plus sur une machine, pas ici.</li>
+<li><b>Dérive des fraudes</b> : 86 % des fraudes de 2016 sont en ligne ; en 2019, 95 % passent
+par la puce et 100 % à l'étranger (Italie en tête). Le modèle figé s'effondre (PR-AUC 0,235 /
+0,169) ; le réentraînement mensuel est indispensable, quelle que soit la bibliothèque.</li>
+</ul>
+
+<h2>4. Conclusion</h2>
+<p>À données, variables, découpages et réglages identiques, les deux bibliothèques donnent des modèles de qualité comparable
+(scikit-learn légèrement devant en PR-AUC, Spark plus économe en alertes). Pour 7 087 091 transactions sur une machine,
+<b>scikit-learn est le bon choix</b> : il est bien plus rapide et sert directement l'application (FastAPI + React). Spark reste l'outil
+pour la préparation et l'entraînement distribués à plus grande échelle (étapes Elasticsearch / Kibana à suivre).
+Limites : données synthétiques, quelques dizaines de fraudes par mois de test (scores bruités), Spark mesuré en mode local.</p>
+<footer><span>Big Data 3TEL – ENIT</span><span>Chiffres : results/*.csv, *.json · code : src/</span></footer>
+</body></html>

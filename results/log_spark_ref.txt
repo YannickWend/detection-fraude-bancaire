@@ -1,0 +1,26 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/05 20:22:25 WARN Utils: Your hostname, MSI, resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+26/12/05 20:22:25 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/05 20:22:25 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/05 20:22:25 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+lignes en cache : 7087091
+{
+ "n_trees": 21,
+ "train_s": 55.393449783325195,
+ "test": {
+  "n": 1035643,
+  "frauds": 1398,
+  "pr_auc": 0.16933690916327712,
+  "roc_auc": 0.9708372554406537,
+  "threshold": 0.9516311455423423,
+  "alerts": 526,
+  "tp": 177,
+  "precision": 0.3365019011406844,
+  "recall": 0.12660944206008584,
+  "f1": 0.183991683991684
+ }
+}

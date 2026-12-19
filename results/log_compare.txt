@@ -1,0 +1,7 @@
+    lib                  split  pr_auc  roc_auc  precision  recall    f1  alerts  train_s
+sklearn mensuel (moy. 21 mois)   0.615    0.985      0.567   0.567 0.543    2226   60.894
+sklearn        70/15/15 (fige)   0.235    0.985      0.393   0.088 0.144     313    7.514
+  spark mensuel (moy. 21 mois)   0.565    0.971      0.616   0.506 0.532    1087 1775.121
+  spark        70/15/15 (fige)   0.169    0.971      0.337   0.127 0.184     526   55.393
+{'pr_auc_mean_abs_diff': 0.0658022085619211, 'sklearn_better_months': 15, 'pr_auc_corr': 0.9446470783987083}
+ALLDONE

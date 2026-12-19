@@ -1,0 +1,112 @@
+{
+  "rows": 7087091,
+  "label_equal": true,
+  "ym_equal": true,
+  "features": {
+    "hour": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    "dow": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    "night": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    "amount": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    "log_amount": {
+      "mismatch": 0,
+      "max_abs_diff": 8.881784197001252e-16
+    },
+    "refund": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    "err_bad_pin": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    "err_insufficient": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    "err_glitch": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    "err_card_number": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    "err_cvv": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    "err_expiration": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    "err_zip": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    "err_any": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    "secs_prev": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    "amt_ratio": {
+      "mismatch": 0,
+      "max_abs_diff": 5.4569682106375694e-11
+    },
+    "rank_day": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    "new_merchant": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    "new_loc": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    "online": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    "foreign": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    "share_loc": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    "share_abroad": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    "n_1h": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    "n_24h": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    },
+    "mcc_idx": {
+      "mismatch": 0,
+      "max_abs_diff": 0.0
+    }
+  },
+  "all_equal": true
+}
